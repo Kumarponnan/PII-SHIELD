@@ -1,0 +1,172 @@
+"""
+Postman Collection for PII Shield API
+Export this as JSON and import into Postman
+"""
+
+{
+  "info": {
+    "name": "PII Shield API",
+    "description": "API collection for testing PII Shield - Adaptive Intelligent Redaction System",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        },
+        "description": "Check if backend is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Supported Entities",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/entities",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["entities"]
+        },
+        "description": "Get list of supported PII entity types"
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze - Simple Text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"My name is John Smith and my email is john@example.com\", \"language\": \"en\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["analyze"]
+        },
+        "description": "Analyze simple text for PII"
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze - Complex Text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"Contact John Smith at john@example.com or +91 9876543210. My Aadhaar is 1234 5678 9010 and PAN is ABCDE1234F\", \"language\": \"en\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["analyze"]
+        },
+        "description": "Analyze complex text with multiple PII types"
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze - Indian PII",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"My Aadhaar number is 1234 5678 9012, PAN is ABCDE1234F, Passport is A12345678, and mobile is 9876543210\", \"language\": \"en\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["analyze"]
+        },
+        "description": "Analyze Indian-specific PII"
+      },
+      "response": []
+    },
+    {
+      "name": "Anonymize - Basic",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"My name is Kumar and my email is kumar@gmail.com\", \"entities\": [{\"entity_type\": \"PERSON\", \"start\": 11, \"end\": 16, \"score\": 0.95, \"text\": \"Kumar\"}, {\"entity_type\": \"EMAIL_ADDRESS\", \"start\": 31, \"end\": 48, \"score\": 0.99, \"text\": \"kumar@gmail.com\"}], \"language\": \"en\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/anonymize",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["anonymize"]
+        },
+        "description": "Anonymize detected PII entities"
+      },
+      "response": []
+    },
+    {
+      "name": "Anonymize - Complex",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"John Smith can be reached at john@example.com. Please contact John at +91 9876543210. Aadhaar: 1234 5678 9012\", \"entities\": [{\"entity_type\": \"PERSON\", \"start\": 0, \"end\": 10, \"score\": 0.95, \"text\": \"John Smith\"}, {\"entity_type\": \"EMAIL_ADDRESS\", \"start\": 30, \"end\": 47, \"score\": 0.99, \"text\": \"john@example.com\"}, {\"entity_type\": \"PERSON\", \"start\": 67, \"end\": 71, \"score\": 0.95, \"text\": \"John\"}, {\"entity_type\": \"PHONE_NUMBER\", \"start\": 75, \"end\": 89, \"score\": 0.95, \"text\": \"+91 9876543210\"}, {\"entity_type\": \"AADHAAR\", \"start\": 101, \"end\": 116, \"score\": 0.90, \"text\": \"1234 5678 9012\"}], \"language\": \"en\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/anonymize",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["anonymize"]
+        },
+        "description": "Anonymize complex text with multiple entity types"
+      },
+      "response": []
+    }
+  ]
+}

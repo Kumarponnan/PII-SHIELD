@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PII Shield AI - Privacy Control Center</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-logo-container">
+                <div class="shield-badge-glow">
+                    <span class="shield-icon">🛡️</span>
+                </div>
+                <div class="header-text">
+                    <h1>PII Shield <span class="ai-pill">AI</span></h1>
+                    <p class="subtitle">Real-time Privacy Guard</p>
+                </div>
+            </div>
+            <div class="status-indicator-pill" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Checking API</span>
+            </div>
+        </div>
+
+        <!-- Main Content Scroll Area -->
+        <div class="content">
+            <!-- Settings Section -->
+            <div class="section-card">
+                <h2 class="section-title">🛡️ Protection Settings</h2>
+                
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-title">Enable PII Shield AI</span>
+                        <span class="setting-subtitle">Toggle active monitoring on AI sites</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="enableExtension" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-title">Require Confirmation</span>
+                        <span class="setting-subtitle">Review and approve redactions before prompts are sent</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="requireApproval" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-title">Auto Redact Forms</span>
+                        <span class="setting-subtitle">Redact generic HTML form fields automatically</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="autoRedact" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-title">Show Desktop Notifications</span>
+                        <span class="setting-subtitle">Alert when sensitive data is protected</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="showNotifications" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="endpoint-input-container">
+                    <label class="endpoint-label" for="backendUrl">AI Core API Endpoint</label>
+                    <div class="endpoint-wrapper">
+                        <input type="text" id="backendUrl" value="http://localhost:8000" placeholder="http://localhost:8000">
+                        <span class="status-pulse-small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="section-card">
+                <h2 class="section-title">📊 Privacy Analytics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">🔍</span>
+                        <span class="stat-val" id="textAnalyzedCount">0</span>
+                        <span class="stat-lbl">Prompts Scanned</span>
+                    </div>
+                    <div class="stat-card highlighted">
+                        <span class="stat-icon">🛡️</span>
+                        <span class="stat-val" id="piiDetectedCount">0</span>
+                        <span class="stat-lbl">PII Intercepted</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">✨</span>
+                        <span class="stat-val" id="piiRedactedCount">0</span>
+                        <span class="stat-lbl">Anonymizations</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Anonymization -->
+            <div class="section-card">
+                <h2 class="section-title">📄 Document Anonymizer</h2>
+                <p class="section-sub">Upload TXT, DOCX, or PDF files to extract and anonymize PII.</p>
+                <div class="file-upload-row">
+                    <input type="file" id="docFileInput" accept=".txt,.docx,.pdf">
+                    <button id="analyzeDocBtn" class="btn btn-primary-modern">Analyze & Anonymize</button>
+                </div>
+                
+                <!-- Previews Area -->
+                <div id="docPreviewContainer" style="display:none; margin-top:16px; border-top:1px dashed var(--border-color); padding-top:16px;">
+                    <div class="preview-layout" style="display:flex; flex-direction:column; gap:12px;">
+                        <div>
+                            <span class="endpoint-label" style="margin-bottom:4px; display:block;">Original Document Preview</span>
+                            <textarea id="docOriginalText" readonly style="width:100%; height:90px; background:rgba(0,0,0,0.2); border:1px solid var(--border-color); border-radius:6px; color:var(--text-primary); padding:8px; font-size:11px; resize:vertical; font-family:inherit;"></textarea>
+                        </div>
+                        <div>
+                            <span class="endpoint-label" style="margin-bottom:4px; display:block;">Anonymized Document Preview</span>
+                            <textarea id="docAnonymizedText" readonly style="width:100%; height:90px; background:rgba(0,0,0,0.2); border:1px solid var(--border-color); border-radius:6px; color:var(--text-primary); padding:8px; font-size:11px; resize:vertical; font-family:inherit;"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-result" style="margin-top:12px; display:flex; justify-content:center;">
+                    <a id="downloadAnonymized" class="btn btn-primary-modern" style="display:none; text-decoration:none; text-align:center; width:100%;">📥 Download Anonymized File</a>
+                </div>
+            </div>
+
+            <!-- Recent Redactions Mapping -->
+            <div class="section-card">
+                <h2 class="section-title">🔗 Active Mappings (This Session)</h2>
+                <div class="mapping-scroller">
+                    <div class="mappings-list" id="recentMappings">
+                        <div class="no-mappings">
+                            <span class="lock-icon">🔒</span>
+                            <p>No PII mapped yet. Your prompts are safe!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entity Breakdown Section -->
+            <div class="section-card">
+                <h2 class="section-title">🗂️ Detected Entity Types</h2>
+                <div class="entity-chips-container" id="entityList">
+                    <p class="no-entities">No data categories intercepted yet</p>
+                </div>
+            </div>
+
+            <!-- Reset / Export Actions -->
+            <div class="control-actions">
+                <button id="resetStats" class="btn btn-secondary-modern">Reset Dashboard</button>
+                <button id="exportData" class="btn btn-primary-modern">Export Privacy Audit</button>
+            </div>
+            
+            <!-- Toast Feedback -->
+            <div id="statusMessage" class="toast-feedback"></div>
+        </div>
+
+        <!-- Premium Footer -->
+        <div class="footer-modern">
+            <span class="footer-badge">Premium Protection</span>
+            <p>PII Shield AI v1.1.0 • Privacy Enforcement System</p>
+            <div class="footer-links">
+                <a href="#" id="viewLogsLink">Auditor Logs</a>
+                <span>•</span>
+                <a href="#" id="helpLink">Secure Guide</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

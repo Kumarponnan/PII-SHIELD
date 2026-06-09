@@ -1,0 +1,11 @@
+# Root gitignore for PII SHIELD project
+
+# Ignore large datasets
+datasets/*.json
+
+# Ignore virtual environments
+venv/
+
+# Ignore spaCy models in PII-Shield
+PII-Shield/ml/model-best/
+PII-Shield/ml/model-last/

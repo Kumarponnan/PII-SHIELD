@@ -1,0 +1,100 @@
+# .gitignore for PII Shield
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Chrome Extension
+extension/node_modules/
+extension/dist/
+extension/build/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Package management
+package-lock.json
+yarn.lock
+
+# Project specific
+data/
+uploads/
+downloads/
+cache/
+.cache/
+
+# Chrome extension builds
+extension/crx
+extension/pem
+
+# Backend
+backend/logs/
+backend/.env
+backend/venv/
